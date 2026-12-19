@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodFusion: a PHP and MySQL recipe community | Given Kafotokoza</title>
+  <meta name="description" content="FoodFusion, a database-driven recipe community built by Given Kafotokoza in PHP, MySQL and JavaScript, with secure accounts, a staff inbox and a JSON comment service.">
+  <meta name="author" content="Given Kafotokoza">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FoodFusion: a PHP and MySQL recipe community | Given Kafotokoza">
+  <meta property="og:description" content="FoodFusion, a database-driven recipe community built by Given Kafotokoza in PHP, MySQL and JavaScript, with secure accounts, a staff inbox and a JSON comment service.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kafotokozagiven-svg.github.io/foodfusion">
+  <meta property="og:url" content="https://kafotokozagiven-svg.github.io/foodfusion">
+  <meta property="og:image" content="https://kafotokozagiven-svg.github.io/images/foodfusion-home.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="container nav">
+    <a href="/" class="brand">Given Kafotokoza<span>.</span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="/about">About</a>
+      <a href="/#work">Project work</a>
+      <a href="/training">Training</a>
+      <a href="/#digital">Digital work</a>
+      <a href="#contact" class="btn">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section class="container" style="padding-top: 72px; padding-bottom: 48px;">
+    <div class="stack" style="gap: 22px;">
+      <span class="tag">Digital work · Practice project · Back-end web development</span>
+      <h1>FoodFusion: a recipe community built on PHP and MySQL</h1>
+      <p class="lead">A self-directed practice build of a full database-driven website. Members join, share recipes and comment, staff answer messages from an inbox, and the site protects accounts against common attacks.</p>
+      <div class="meta">
+        <div><span>Type</span><strong>Self-directed practice project</strong></div>
+        <div><span>My role</span><strong>Designer and developer</strong></div>
+        <div><span>Built with</span><strong>PHP, MySQL, JavaScript, HTML and CSS</strong></div>
+        <div><span>Source code</span><strong>Available on request</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom: 64px;">
+    <div class="photos shots">
+      <figure class="photo"><img loading="lazy" src="images/foodfusion-home.jpg" alt="Home page: mission, featured recipes pulled from the database and upcoming cooking events" onerror="this.remove()"><figcaption>Home page: mission, featured recipes pulled from the database and upcoming cooking events</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="images/foodfusion-recipes.jpg" alt="Recipe collection filtered to vegetarian dishes by cuisine, diet and difficulty" onerror="this.remove()"><figcaption>Recipe collection filtered to vegetarian dishes by cuisine, diet and difficulty</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="images/foodfusion-resources.jpg" alt="Culinary resources: downloadable recipe cards and tutorials, each with a download count" onerror="this.remove()"><figcaption>Culinary resources: downloadable recipe cards and tutorials, each with a download count</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="images/foodfusion-inbox.jpg" alt="Staff-only contact inbox: filter messages, reply by email and mark them as replied" onerror="this.remove()"><figcaption>Staff-only contact inbox: filter messages, reply by email and mark them as replied</figcaption></figure>
+    </div>
+    <p class="small" style="margin-top: 14px;">Screenshots use the project's sample data. FoodFusion runs on Apache and MySQL, so it isn't hosted live; the code is available on request.</p>
+  </section>
+
+  <section class="stats">
+    <div class="container stats-grid">
+      <div class="stat"><span class="num">13 pages</span><span>from recipes and a community cookbook to a staff inbox</span></div>
+      <div class="stat"><span class="num">7 tables</span><span>in a MySQL database linking members, posts, comments and resources</span></div>
+      <div class="stat"><span class="num">18</span><span>recipe cards, guides, infographics and videos to download or watch</span></div>
+      <div class="stat"><span class="num">3 tries</span><span>before an account locks for three minutes, with a live countdown</span></div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="split">
+      <div class="side"><h2 style="font-size: 30px;">The challenge</h2></div>
+      <div class="main">
+        <p>My other sites run on WordPress or on a hosted database service. I wanted to prove I could build the back end myself: design the database, write the server code and keep members' data safe.</p>
+        <p>So I took a back-end web development brief for a recipe and cooking community and built it from scratch. Members needed to register, log in, share and comment. Visitors needed to find recipes and download resources. Staff needed somewhere to answer messages.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="container section">
+      <h2 style="font-size: 30px; margin-bottom: 32px;">What I built</h2>
+      <div class="grid">
+        <div class="card"><span class="bar-mark"></span><h3>Member accounts</h3><p>Sign-up with email checks and an eight-character minimum, hashed passwords, a change-password page, and a fresh session ID on login.</p></div>
+        <div class="card"><span class="bar-mark"></span><h3>Lockout after three tries</h3><p>Three wrong passwords lock the account for three minutes. A countdown shows people exactly when they can try again.</p></div>
+        <div class="card"><span class="bar-mark"></span><h3>Recipe filters</h3><p>Recipes come from the database and can be filtered by cuisine, diet and difficulty, with the choices built from the data itself.</p></div>
+        <div class="card"><span class="bar-mark"></span><h3>Comment web service</h3><p>Comments go to a small JSON service and appear straight away without reloading the page. It returns clear error codes when something is wrong.</p></div>
+        <div class="card"><span class="bar-mark"></span><h3>Staff inbox</h3><p>Contact messages land in an inbox only staff can open, with filters for waiting and replied, and one-click replies by email.</p></div>
+        <div class="card"><span class="bar-mark"></span><h3>Tracked downloads</h3><p>Recipe cards, guides and infographics download through one script that counts every download, so the site knows what people use.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2 style="font-size: 30px; margin-bottom: 32px;">How I kept it safe</h2>
+    <div class="grid">
+      <div class="card"><span class="step-no">01 Safe queries</span><p>Every database query uses prepared statements, so typed input can't change the query (SQL injection).</p></div>
+      <div class="card"><span class="step-no">02 Escaped output</span><p>Anything a member types is escaped before it appears on a page, which blocks script injection (XSS).</p></div>
+      <div class="card"><span class="step-no">03 Form tokens</span><p>Every form carries a secret token, so other sites can't submit forms on a member's behalf (CSRF).</p></div>
+      <div class="card"><span class="step-no">04 Privacy</span><p>A cookie notice with accept and decline, plus a privacy policy and a cookie policy written in plain language.</p></div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom: 88px;">
+    <div class="next">
+      <div class="stack" style="gap: 6px;"><span class="small" style="font-weight: 600; color: var(--green);">Next</span><strong>This portfolio website</strong></div>
+      <a href="/portfolio" class="btn">Read next</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact" class="footer">
+  <div class="container inner">
+    <div class="stack" style="flex: 1 1 520px; min-width: 0; gap: 14px;">
+      <h2 style="font-size: 38px;">Let's work together</h2>
+      <p>I'm open to project management, data and operations roles in NGOs, business and government.</p>
+    </div>
+    <div class="btn-row">
+      <a href="mailto:kafotokozagiven@gmail.com" class="btn btn-gold">Email me</a>
+      <a href="https://www.linkedin.com/in/given-kafotokoza" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="cv.pdf" class="btn btn-outline" target="_blank" rel="noopener">Download CV</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 Given Kafotokoza. All rights reserved. · Designed and hand-coded by Given. <a href="https://github.com/kafotokozagiven-svg/kafotokozagiven-svg.github.io" target="_blank" rel="noopener">View the code on GitHub</a></p>
+</footer>
+
+  <script src="lightbox.js"></script>
+<script src="nav.js"></script>
+<script data-goatcounter="https://givenkafotokoza.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

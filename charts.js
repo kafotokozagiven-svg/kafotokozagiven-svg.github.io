@@ -198,13 +198,13 @@ function percentTooltip(context) {
   return context.dataset.label + ': ' + context.parsed.y + '%';
 }
 
-function moneyDoughnut(id, labels, values, colors) {
+function moneyDoughnut(id, labels, values, colors, shortLabels) {
   const el = document.getElementById(id);
   if (!el) return;
   const total = values.reduce((a, b) => a + b, 0);
   new Chart(el, {
     type: 'doughnut',
-    data: { labels: labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: '#fff', calloutValue: mwk, calloutShort: shortMwk }] },
+    data: { labels: labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: '#fff', calloutValue: shortLabels ? shortMwk : mwk, calloutShort: shortMwk }] },
     options: {
       cutout: '62%',
       layout: { padding: calloutPadding },
@@ -264,7 +264,7 @@ function countDoughnut(id, labels, values, colors, unit) {
   const el = document.getElementById('poultryTargets');
   if (!el) return;
   const rows = [
-    { name: 'Knowledge score', actual: '88.3%', target: '88.3%', pct: 100 },
+    { name: 'Knowledge score improved', tip: 'Average score rose from 58.0% to 88.3%: target met', pct: 100 },
     { name: 'Chicken house built', actual: '1', target: '1', pct: 100 },
     { name: 'Members trained', actual: '21', target: '35', pct: 60 },
     { name: 'Chicks procured', actual: '120', target: '200', pct: 60 }
@@ -280,7 +280,7 @@ function countDoughnut(id, labels, values, colors, unit) {
       scales: { x: { min: 0, max: 100, ticks: { callback: (v) => v + '%' } }, y: { grid: { display: false } } },
       plugins: {
         legend: { display: false },
-        tooltip: { callbacks: { label: (c) => 'Result ' + rows[c.dataIndex].actual + ' of target ' + rows[c.dataIndex].target + ' (' + c.parsed.x + '%)' } }
+        tooltip: { callbacks: { label: (c) => rows[c.dataIndex].tip || 'Result ' + rows[c.dataIndex].actual + ' of target ' + rows[c.dataIndex].target + ' (' + c.parsed.x + '%)' } }
       }
     }
   });
@@ -476,7 +476,8 @@ moneyDoughnut(
 
 countDoughnut('goatGender', ['Women', 'Men'], [25, 5], [GOLD, GREEN], 'beneficiaries');
 
-moneyDoughnut('goatResources', ['CorpsAfrica', 'Community contribution'], [300000, 129000], [GREEN, GOLD]);
+/* Both phases: phase one MWK 300,000 CorpsAfrica + 291,000 community; phase two 300,000 + 129,000 */
+moneyDoughnut('goatResources', ['CorpsAfrica', 'Community contribution'], [600000, 420000], [GREEN, GOLD], true);
 
 /* ---------- Training ---------- */
 
@@ -486,10 +487,10 @@ moneyDoughnut('goatResources', ['CorpsAfrica', 'Community contribution'], [30000
   new Chart(el, {
     type: 'bar',
     data: {
-      labels: ['Poultry (21 participants)', 'Kitchen gardens (19 participants)'],
+      labels: ['Poultry (21 participants)', 'Kitchen gardens (18 participants)'],
       datasets: [
-        { label: 'Before training', data: [57.1, 41.0], backgroundColor: LIGHT_GREEN, borderRadius: 4 },
-        { label: 'After training', data: [88.3, 89.4], backgroundColor: GREEN, borderRadius: 4 }
+        { label: 'Before training', data: [58.0, 41.1], backgroundColor: LIGHT_GREEN, borderRadius: 4 },
+        { label: 'After training', data: [88.3, 90.0], backgroundColor: GREEN, borderRadius: 4 }
       ]
     },
     options: {
