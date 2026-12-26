@@ -363,3 +363,10 @@ td.why { color: var(--text); }
 
 /* Upright tablets: one chart per row, so the labels are not cut off */
 @media (min-width: 641px) and (max-width: 960px) { .grid-2:has(> .chart-card) { grid-template-columns: minmax(0, 1fr); } }
+
+/* Keyboard users: show which photo or button is selected */
+.photos .photo img:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.lightbox button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Smallest phones (320px wide): boxes shrink to fit the screen */
+@media (max-width: 400px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
