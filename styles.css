@@ -321,3 +321,45 @@ td.why { color: var(--text); }
 }
 .footer .copy a { color: #E9CF7A; text-decoration: underline; text-underline-offset: 2px; }
 .footer .copy a:hover { color: #fff; }
+
+/* ===== Even rows on every screen (Dec 2026) ===== */
+
+/* Project cards: the photo fills the full height of the card when it sits beside the text */
+@media (min-width: 808px) { .case .photo { max-height: none; } }
+
+/* Kaizen and 5S: a wider box for the longer text, so both cards end level */
+@media (min-width: 720px) { .grid-2.uneven { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+
+/* Four boxes in a two-column grid: 2 + 2 */
+@media (min-width: 720px) { .grid-2:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Six cards on laptops: 3 + 3 */
+@media (min-width: 1101px) { .grid:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Tablets */
+@media (min-width: 641px) and (max-width: 1100px) {
+  /* Three cards: one row of three */
+  .grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid:has(> :nth-child(3):last-child) > .card { padding: 22px; }
+  /* Five cards: three on top, two wider ones below, with no empty space */
+  .chain, .grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .chain > *, .grid:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .chain > :nth-child(n+4), .grid:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+}
+
+/* Photo rows: eight photos make 4 + 4 */
+@media (min-width: 641px) { .photos:not(.shots):has(> :nth-child(8):last-child) .photo { flex-basis: calc((100% - 48px) / 4); } }
+/* Upright tablets: four photos make 2 + 2, ten make rows of two */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .photos:not(.shots):has(> :nth-child(4):last-child) .photo,
+  .photos:not(.shots):has(> :nth-child(10):last-child) .photo { flex-basis: calc((100% - 16px) / 2); }
+}
+
+/* Laptops: four cards in one row, five cards in one row */
+@media (min-width: 1101px) {
+  .grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chain, .grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+}
+
+/* Upright tablets: one chart per row, so the labels are not cut off */
+@media (min-width: 641px) and (max-width: 960px) { .grid-2:has(> .chart-card) { grid-template-columns: minmax(0, 1fr); } }
