@@ -45,7 +45,15 @@ function doughnutLegend(fmt) {
 }
 
 /* Callout labels for doughnut charts: a line from each slice out to its name, value and share. */
-function calloutSide(chart) { return Math.max(70, Math.min(130, chart.width * 0.24)); }
+/* The space beside the ring grows to fit the longest label, so nothing is cut off. */
+function calloutSide(chart) {
+  const ds = chart.data.datasets[0]; const fmt = ds.calloutValue || ((v) => String(v));
+  const total = ds.data.reduce((a, b) => a + b, 0); const ctx = chart.ctx;
+  ctx.save(); ctx.font = '12px Inter, system-ui, sans-serif';
+  const widest = Math.max.apply(null, ds.data.map((v) => ctx.measureText(fmt(v) + ' · ' + Math.round(v / total * 100) + '%').width));
+  ctx.restore();
+  return Math.min(widest + 44, chart.width * 0.32);
+}
 function calloutPadding(c) { if (SMALL) return { left: 8, right: 8, top: 70, bottom: 70 }; const s = calloutSide(c.chart); return { left: s, right: s, top: 26, bottom: 26 }; }
 /* Phones: small labels above and below the ring, each with a short line to its slice. */
 function shortMwk(v) { return v >= 1000000 ? 'MWK ' + (v / 1000000).toFixed(1).replace('.0', '') + 'M' : 'MWK ' + Math.round(v / 1000) + 'K'; }
@@ -128,7 +136,7 @@ const doughnutCallouts = {
     const total = ds.data.reduce((a, b) => a + b, 0);
     const fmt = ds.calloutValue || ((v) => String(v));
     const ctx = chart.ctx;
-    const maxText = calloutSide(chart) - 26;
+    const maxText = calloutSide(chart) - 40;
     const items = [];
     meta.data.forEach((arc, i) => {
       if (!chart.getDataVisibility(i) || !ds.data[i]) return;
@@ -141,7 +149,7 @@ const doughnutCallouts = {
         x0: cx + Math.cos(a) * (r + 3), y0: cy + Math.sin(a) * (r + 3),
         x1: cx + Math.cos(a) * (r + 16), y1: cy + Math.sin(a) * (r + 16),
         name: chart.data.labels[i],
-        detail: fmt(ds.data[i]) + ' · ' + Math.round(ds.data[i] / total * 100) + '%',
+        value: fmt(ds.data[i]), share: Math.round(ds.data[i] / total * 100) + '%',
         color: Array.isArray(ds.backgroundColor) ? ds.backgroundColor[i] : ds.backgroundColor
       });
     });
@@ -157,9 +165,15 @@ const doughnutCallouts = {
     }
     const nameFont = '600 12px Inter, system-ui, sans-serif';
     const detailFont = '12px Inter, system-ui, sans-serif';
-    items.forEach((it) => { it.lines = wrap(it.name, nameFont); it.h = it.lines.length * 15 + 15; it.ty = it.y1; });
+    items.forEach((it) => {
+      it.lines = wrap(it.name, nameFont);
+      ctx.font = detailFont; const one = it.value + ' · ' + it.share;
+      it.details = ctx.measureText(one).width <= maxText ? [one] : [it.value, it.share];
+      it.h = (it.lines.length + it.details.length) * 15; it.ty = it.y1;
+    });
     [true, false].forEach((right) => {
       const col = items.filter((it) => it.right === right).sort((a, b) => a.y1 - b.y1);
+      if (col.length && col[0].ty < col[0].h / 2 + 4) col[0].ty = col[0].h / 2 + 4;
       for (let k = 1; k < col.length; k++) {
         const prev = col[k - 1], cur = col[k];
         const need = prev.ty + prev.h / 2 + cur.h / 2 + 4;
@@ -183,7 +197,8 @@ const doughnutCallouts = {
       let y = it.ty - it.h / 2 + 8;
       ctx.fillStyle = '#15211A'; ctx.font = nameFont;
       it.lines.forEach((l) => { ctx.fillText(l, tx, y); y += 15; });
-      ctx.fillStyle = '#3D4A42'; ctx.font = detailFont; ctx.fillText(it.detail, tx, y);
+      ctx.fillStyle = '#3D4A42'; ctx.font = detailFont;
+      it.details.forEach((l) => { ctx.fillText(l, tx, y); y += 15; });
     });
     ctx.restore();
   }
